@@ -1,0 +1,304 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Authors Table</title>
+    <link rel="stylesheet" href="/assets/styleadmin/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/assets/styleadmin/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="/assets/styleadmin/css/demo/style.css">
+    <link rel="shortcut icon" href="/assets/styleadmin/images/favicon.png" />
+    <style>
+        .authors-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .authors-table th, .authors-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .authors-table th {
+            background-color: #f2f2f2;
+        }
+        .authors-table img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .status-online {
+            color: green;
+        }
+        .status-offline {
+            color: red;
+        }
+        .edit-button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .delete-button {
+            background-color: red;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<script src="assets/styleadmin/js/preloader.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Purple Admin</title>
+    <link rel="stylesheet" href="/assets/admin/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/assets/admin/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="/assets/admin/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="/assets/admin/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/assets/admin/css/style.css">
+    <link rel="shortcut icon" href="/assets/admin/images/favicon.png" />
+</head>
+<body>
+    <div class="container-scroller">
+        <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+                <a class="navbar-brand brand-logo" href="/assets/admin/index.html"><img src="/assets/admin/images/logo.svg" alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-stretch">
+                <div class="search-field d-none d-md-block">
+                    <form class="d-flex align-items-center h-100" action="#">
+                        <div class="input-group">
+                            <div class="input-group-prepend bg-transparent">
+                                <i class="input-group-text border-0 mdi mdi-magnify"></i>
+                            </div>
+                            <input type="text" class="form-control bg-transparent border-0" placeholder="Search projects">
+                        </div>
+                    </form>
+                </div>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="nav-profile-img">
+                               
+
+                                <img
+                                [src]="profileForm.get('photoURL')?.value || 'https://i.pravatar.cc/150?img=1'"
+                                alt="Photo de profil"
+                             
+                              >
+                            </div>
+                            <div class="nav-profile-text">
+                                <p class="mb-1 text-black">Admin</p>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" href="profil">
+                                <i class="mdi mdi-cached me-2 text-success"></i> Profil </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="javascript:void(0)" (click)="logout()">
+                                <i class="mdi mdi-logout me-2 text-primary"></i> Déconnexion
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+            </div>
+        </nav>
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item nav-profile">
+                        <a href="#" class="nav-link">
+                            <div class="nav-profile-image">
+                               
+                                <img
+                                [src]="profileForm.get('photoURL')?.value || 'https://i.pravatar.cc/150?img=1'"
+                                alt="Photo de profil"
+                              
+                              >
+                                <span class="login-status online"></span>
+                                </div>
+                            <div class="nav-profile-text d-flex flex-column">
+                                <span class="font-weight-bold mb-2">Admin</span>
+                            </div>
+                            <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin">
+                            <span class="menu-title">Dashboard</span>
+                            <i class="mdi mdi-home menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team_admin">
+                            <span class="menu-title">Equipe</span>
+                            <i class="mdi mdi-account-multiple menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="review_admin">
+                            <span class="menu-title">Avis</span>
+                            <i class="mdi mdi-star-outline menu-icon"></i>
+
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rendezvous_admin">
+                            <span class="menu-title">Rendez vous</span>
+                            <i class="mdi mdi-calendar-clock menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="service_admin">
+                            <span class="menu-title">Service</span>
+                            <i class="mdi mdi-medical-bag menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feature_admin">
+                            <span class="menu-title">Caractéristique</span>
+                            <i class="mdi mdi-settings menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profil">
+                            <span class="menu-title">Profil</span>
+                            <i class="mdi mdi-account menu-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+      
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="page-header">
+
+                        <div class="container mt-5">
+                            <div class="card p-4">
+                              <div class="text-center mb-4">
+                                <h2>Mon Profil</h2>
+                                <img
+                                  [src]="profileForm.get('photoURL')?.value || 'https://i.pravatar.cc/150?img=1'"
+                                  alt="Photo de profil"
+                                  class="rounded-circle mt-3"
+                                  width="120"
+                                  height="120"
+                                >
+                              </div>
+                          
+                              <form [formGroup]="profileForm" (ngSubmit)="onUpdateProfile()">
+                                <div class="mb-3">
+                                  <label for="displayName" class="form-label">Nom Complet</label>
+                                  <input
+                                    type="text"
+                                    id="displayName"
+                                    class="form-control"
+                                    formControlName="displayName"
+                                    placeholder="Votre nom complet"
+                                  >
+                                </div>
+                          
+                                <div class="mb-3">
+                                  <label for="email" class="form-label">Adresse Email</label>
+                                  <input
+                                    type="email"
+                                    id="email"
+                                    class="form-control"
+                                    formControlName="email"
+                                    readonly
+                                  >
+                                </div>
+                          
+                                <div class="mb-3">
+                                  <label for="photoURL" class="form-label">Photo (URL)</label>
+                                  <input
+                                    type="text"
+                                    id="photoURL"
+                                    class="form-control"
+                                    formControlName="photoURL"
+                                    placeholder="Lien vers votre photo"
+                                  >
+                                </div>
+                          
+                              
+                          
+                                <div class="text-center">
+                                  <button type="submit" class="btn btn-primary mt-3">Modifier</button>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                          
+                    </div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+ <!-- shuccess Modal -->
+ <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0">
+      <div class="modal-header bg-primary text-white border-0">
+        <h5 class="modal-title" id="successModalLabel">
+          <i class="fas fa-check-circle me-2"></i>Profil mis à jour
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <div class="success-icon mb-4">
+          <i class="fas fa-user-check text-primary" style="font-size: 5rem;"></i>
+        </div>
+        <h4 class="mb-3">Modifications enregistrées !</h4>
+        <p class="mb-0">Votre profil a été mis à jour avec succès.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-primary px-4 py-2 rounded-pill" data-bs-dismiss="modal">
+          <i class="fas fa-check me-2"></i>OK
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="/assets/admin/vendors/js/vendor.bundle.base.js"></script>
+    <script src="/assets/admin/js/off-canvas.js"></script>
+    <script src="/assets/admin/js/misc.js"></script>
+    <script src="/assets/admin/js/settings.js"></script>
+    <script src="/assets/admin/js/todolist.js"></script>
+    <script src="/assets/admin/js/jquery.cookie.js"></script>
+    </body>
+</html>
+

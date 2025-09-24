@@ -1,0 +1,406 @@
+
+
+:host {
+ 
+  background-color: #ffffff; 
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+
+
+  
+  color: #1EBBD7;
+  
+}
+
+
+.page-header h2,
+.page-header .lead {
+    color: #1EBBD7; 
+}
+
+.card {
+    background-color: #1EBBD7;
+    color:black; 
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); 
+}
+
+
+.card .form-label {
+  
+   color: inherit; 
+}
+
+
+.card .form-check-label {
+    color:black; 
+}
+
+
+/* Styles cohérents avec la page review */
+.testimonial {
+    background-color: #0097a7;
+    color: #000; /* Changé en noir pour une meilleure lisibilité */
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Section Title */
+.section-title {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 4rem !important;
+}
+
+.section-title .sub-style {
+    display: inline-block;
+    position: relative;
+}
+
+.section-title .sub-style .sub-title {
+    color: #000; /* Changé en noir */
+    font-weight: 600; /* Augmenté pour meilleure lisibilité */
+    letter-spacing: 1px;
+    display: inline-block;
+    position: relative;
+    padding: 0 15px;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.section-title .sub-style .sub-title::before,
+.section-title .sub-style .sub-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.7); /* Changé en noir */
+    transform: translateY(-50%);
+}
+
+.section-title .sub-style .sub-title::before {
+    left: -30px;
+}
+
+.section-title .sub-style .sub-title::after {
+    right: -30px;
+}
+
+.section-title h1 {
+    color: #000; /* Changé en noir */
+    font-weight: 700;
+}
+
+/* Testimonial Item */
+.testimonial-item {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.9); /* Plus opaque pour meilleure lisibilité */
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.testimonial-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.testimonial-inner {
+    padding: 20px 15px;
+    max-width: 700px;
+}
+
+/* Image Container */
+.testimonial-image-container {
+    width: 160px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 25px auto;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    display: block;
+    position: relative;
+    z-index: 2;
+    border: 4px solid rgba(0, 0, 0, 0.1); /* Changé pour contraste */
+}
+
+.testimonial-image-container .testimonial-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
+    margin-bottom: 0;
+}
+
+/* Author Info */
+.testimonial-author-info .author-name {
+    color: #000; /* Changé en noir */
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.testimonial-author-info .author-location {
+    color: rgba(0, 0, 0, 0.8); /* Changé en noir */
+    font-size: 0.9rem;
+}
+
+/* Form Styling */
+.review-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-control {
+    border: 1px solid #0097a7 !important; /* Ajoute une bordure bleue */
+    box-shadow: none !important; /* Supprime l'ombre par défaut au focus */
+  }
+  
+  .form-control:focus {
+    border: 2px solid #0097a7 !important; /* Épaissit légèrement la bordure au focus pour l'effet visuel */
+    box-shadow: none !important; /* Empêche l'apparition d'une ombre bleue au focus */
+  }
+
+.form-control::placeholder {
+    color: rgba(0, 0, 0, 0.6); /* Changé en noir */
+}
+
+/* Input Group */
+.input-group-text {
+    background-color: transparent !important;
+    color: #000 !important; /* Changé en noir */
+}
+
+.input-group-text i {
+    color: #0097a7 !important; /* Couleur primaire pour les icônes */
+}
+
+/* Rating Stars */
+.testimonial-rating .fa-star {
+    font-size: 1.5rem;
+    color: rgba(0, 0, 0, 0.4); /* Changé en noir */
+    margin: 0 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.testimonial-rating .fa-star:hover,
+.testimonial-rating .fa-star.active {
+    color: #ffc107; /* Jaune pour les étoiles actives */
+}
+
+/* Labels */
+label {
+    color: #000 !important; /* Changé en noir */
+    font-weight: 600;
+}
+
+/* Submit Button */
+.btn-light {
+    background-color: #ffffff;
+    color: #0097a7;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid #0097a7;
+}
+
+.btn-light:hover {
+    background-color: #0097a7;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 151, 167, 0.3);
+}
+
+/* Animation */
+.wow {
+    visibility: hidden;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .testimonial-image-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .testimonial-item {
+        padding: 20px 15px;
+    }
+}
+
+/* Styles pour la section d'avis */
+.review-section {
+    background-color: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container d'image */
+.review-image-container {
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.review-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.review-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(21, 185, 217, 0.7), rgba(21, 185, 217, 0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+}
+
+.review-image-container:hover .review-image-overlay {
+    opacity: 1;
+}
+
+.review-image-container:hover img {
+    transform: scale(1.05);
+}
+
+.review-quote {
+    text-align: center;
+    max-width: 80%;
+}
+
+/* Wrapper du formulaire */
+.review-form-wrapper {
+    height: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-form-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Titre de section */
+.section-title .sub-style {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title .sub-title {
+    color: #15B9D9;
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.section-title .sub-style .sub-title::before,
+.section-title .sub-style .sub-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 1px;
+    background-color: #15B9D9;
+    transform: translateY(-50%);
+}
+
+.section-title .sub-style .sub-title::before {
+    left: -40px;
+}
+
+.section-title .sub-style .sub-title::after {
+    right: -40px;
+}
+
+.section-title h2 {
+    font-weight: 700;
+    color: #202135;
+}
+
+/* Formulaire */
+.form-control {
+    color: #202135 !important;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(21, 185, 217, 0.25);
+    border-color: #15B9D9 !important;
+}
+
+/* Système d'étoiles */
+.star-rating {
+    display: flex;
+    align-items: center;
+}
+
+.star-item {
+    position: relative;
+}
+
+.star-input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.star-label {
+    cursor: pointer;
+    font-size: 1.5rem;
+    padding: 5px;
+    transition: all 0.2s;
+}
+
+.star-label:hover i {
+    transform: scale(1.2);
+    color: #ffc107 !important;
+}
+
+.star-input:checked ~ .star-label i {
+    color: #ffc107 !important;
+}
+
+/* Bouton */
+.btn-primary {
+    background-color: #15B9D9;
+    border-color: #15B9D9;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0e8fa8;
+    border-color: #0e8fa8;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(21, 185, 217, 0.3) !important;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .review-image-container {
+        margin-bottom: 2rem;
+        height: 300px;
+    }
+}

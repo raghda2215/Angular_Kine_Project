@@ -1,0 +1,108 @@
+/* Styles pour les modales */
+.modal-content {    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);    border: none;
+}
+.modal-header {    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;    padding: 15px 20px;
+}
+.modal-title {    color: #333;
+    font-weight: 600;}
+.modal-body {
+    padding: 20px;}
+.modal-footer {
+    border-top: 1px solid #e9ecef;    padding: 15px 20px;
+    border-bottom-left-radius: 8px;    border-bottom-right-radius: 8px;
+}
+/* Styles pour les boutons d'action */.action-button {
+    border: none;    border-radius: 4px;
+    color: white;    padding: 6px 12px;
+    text-align: center;    text-decoration: none;
+    display: inline-block;    font-size: 0.9em;
+    cursor: pointer;    transition: all 0.2s ease-in-out;
+    margin-right: 5px;}
+.action-button:hover {
+    transform: translateY(-2px);    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.edit-button {    background-color: #9461e2; /* Violet */
+}
+.edit-button:hover {    background-color: #7d4fd0;
+}
+.delete-button {    background-color: #f56a7d; /* Rose */
+}
+.delete-button:hover {    background-color: #e05265;
+}
+/* Style pour le formulaire dans la modale */.form-label {
+    font-weight: 500;    color: #495057;
+    margin-bottom: 5px;}
+.form-control, .form-select {
+    border-radius: 6px;    border: 1px solid #ced4da;
+    padding: 10px 12px;    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.form-control:focus, .form-select:focus {    border-color: #9461e2;
+    box-shadow: 0 0 0 0.25rem rgba(148, 97, 226, 0.25);}
+/* Boutons dans les modales */
+.btn-primary {    background-color: #9461e2;
+    border-color: #9461e2;}
+.btn-primary:hover {
+    background-color: #7d4fd0;    border-color: #7d4fd0;
+}
+.btn-danger {    background-color: #f56a7d;
+    border-color: #f56a7d;}
+.btn-danger:hover {
+    background-color: #e05265;
+    border-color: #e05265;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,270 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Authors Table</title>
+    <link rel="stylesheet" href="/assets/styleadmin/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/assets/styleadmin/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="/assets/styleadmin/css/demo/style.css">
+    <link rel="shortcut icon" href="/assets/styleadmin/images/favicon.png" />
+    <style>
+        .authors-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .authors-table th, .authors-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .authors-table th {
+            background-color: #f2f2f2;
+        }
+        .authors-table img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .status-online {
+            color: green;
+        }
+        .status-offline {
+            color: red;
+        }
+        .edit-button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .delete-button {
+            background-color: red;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<script src="assets/styleadmin/js/preloader.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Purple Admin</title>
+    <link rel="stylesheet" href="/assets/admin/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/assets/admin/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="/assets/admin/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="/assets/admin/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/assets/admin/css/style.css">
+    <link rel="shortcut icon" href="/assets/admin/images/favicon.png" />
+</head>
+<body>
+    <div class="container-scroller">
+        <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+                <a class="navbar-brand brand-logo" href="/assets/admin/index.html"><img src="/assets/admin/images/logo.svg" alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-stretch">
+                <div class="search-field d-none d-md-block">
+                    <form class="d-flex align-items-center h-100" action="#">
+                        <div class="input-group">
+                            <div class="input-group-prepend bg-transparent">
+                                <i class="input-group-text border-0 mdi mdi-magnify"></i>
+                            </div>
+                            <input type="text" class="form-control bg-transparent border-0" placeholder="Search projects">
+                        </div>
+                    </form>
+                </div>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="nav-profile-img">
+                               
+
+                                <img
+                                [src]="profileForm.get('photoURL')?.value || 'https://i.pravatar.cc/150?img=1'"
+                                alt="Photo de profil"
+                             
+                              >
+                            </div>
+                            <div class="nav-profile-text">
+                                <p class="mb-1 text-black">Admin</p>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" href="profil">
+                                <i class="mdi mdi-cached me-2 text-success"></i> Profil </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="javascript:void(0)" (click)="logout()">
+                                <i class="mdi mdi-logout me-2 text-primary"></i> Déconnexion
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+            </div>
+        </nav>
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item nav-profile">
+                        <a href="#" class="nav-link">
+                            <div class="nav-profile-image">
+                               
+                                <img
+                                [src]="profileForm.get('photoURL')?.value || 'https://i.pravatar.cc/150?img=1'"
+                                alt="Photo de profil"
+                              
+                              >
+                                <span class="login-status online"></span>
+                                </div>
+                            <div class="nav-profile-text d-flex flex-column">
+                                <span class="font-weight-bold mb-2">Admin</span>
+                            </div>
+                            <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin">
+                            <span class="menu-title">Dashboard</span>
+                            <i class="mdi mdi-home menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team_admin">
+                            <span class="menu-title">Equipe</span>
+                            <i class="mdi mdi-account-multiple menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="review_admin">
+                            <span class="menu-title">Avis</span>
+                            <i class="mdi mdi-star-outline menu-icon"></i>
+
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rendezvous_admin">
+                            <span class="menu-title">Rendez vous</span>
+                            <i class="mdi mdi-calendar-clock menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="service_admin">
+                            <span class="menu-title">Service</span>
+                            <i class="mdi mdi-medical-bag menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feature_admin">
+                            <span class="menu-title">Caractéristique</span>
+                            <i class="mdi mdi-settings menu-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profil">
+                            <span class="menu-title">Profil</span>
+                            <i class="mdi mdi-account menu-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="page-header">
+                        <h3 class="page-title"> 
+                            <span class="page-title-icon bg-gradient-primary text-white me-2">
+                                <i class="mdi mdi-briefcase"></i>
+                            
+                            
+                            </span> Equipe </h3>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#">Equipe</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Liste des membres</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div style="text-align: right; margin-bottom: 20px;">
+                                        <button class="btn btn-primary" (click)="openAdd()">
+                                            Ajouter un membre
+                                        </button>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table authors-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Equipe Member</th>
+                                                    <th>Specialité</th>
+                                                    <th>Social Media</th>
+                                                    <th>Employed</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let team of teams">
+                                                    <td>
+                                                        <img [src]="team.photo" alt="Author" class="me-2"> {{ team.nom }}
+                                                    </td>
+                                                    <td>{{ team.specialite }}</td>
+                                                    <td>
+                                                        <div *ngFor="let social of team.socials">
+                                                            <a [href]="social.link" target="_blank">{{ social.link }}</a>
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ team.employee }}</td>
+                                                    <td>
+                                                        <button class="btn btn-outline-primary btn-sm" (click)="openEdit(team)">
+                                                            <i class="mdi mdi-pencil"></i> Edit
+                                                        </button>
+                                                        <button class="btn btn-outline-danger btn-sm ms-2" (click)="deleteTeam(team.id, team.nom)">
+                                                            <i class="mdi mdi-delete"></i> Delete
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    <script src="/assets/admin/vendors/js/vendor.bundle.base.js"></script>
+    <script src="/assets/admin/js/off-canvas.js"></script>
+    <script src="/assets/admin/js/misc.js"></script>
+    <script src="/assets/admin/js/settings.js"></script>
+    <script src="/assets/admin/js/todolist.js"></script>
+    <script src="/assets/admin/js/jquery.cookie.js"></script>
+    </body>
+</html>

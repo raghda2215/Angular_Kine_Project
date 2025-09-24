@@ -1,0 +1,246 @@
+/* Importation de la police Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Styles généraux pour la page */
+.login-page-container {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f2f2f2;
+}
+
+.login-image-section {
+  flex-basis: 70%;
+  background-image: url('/assets/img/official-login.jpg'); /* REMPLACEZ PAR VOTRE CHEMIN */
+  background-size: cover;
+  background-position: center;
+}
+
+.login-form-section {
+  flex-basis: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 55px 40px 55px;
+  background-color: #ffffff;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Titre du formulaire */
+.login-form-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  color: #333333;
+  line-height: 1.2;
+  text-align: center;
+  width: 100%;
+  display: block;
+  padding-bottom: 43px;
+  margin: 0;
+}
+
+/* Styles pour le formulaire */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ciblage plus spécifique pour les champs Material */
+.custom-mat-form-field {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Styles pour l'intérieur des champs Material */
+:host ::ng-deep .custom-mat-form-field .mat-form-field-wrapper {
+  padding-bottom: 0;
+}
+
+:host ::ng-deep .custom-mat-form-field .mat-form-field-flex {
+  background-color: #f7f7f7;
+  border-radius: 10px;
+  padding: 0 25px;
+  align-items: center;
+  height: 50px;
+}
+
+/* Cacher l'underline par défaut de Material */
+:host ::ng-deep .custom-mat-form-field .mat-form-field-underline {
+  display: none;
+}
+
+/* Style de l'input lui-même */
+:host ::ng-deep .custom-mat-form-field input.mat-input-element {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: #666666;
+  line-height: 1.2;
+  height: auto;
+}
+
+/* Style du label flottant */
+:host ::ng-deep .custom-mat-form-field .mat-form-field-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: #666666;
+  top: 1.65em;
+  padding-left: 5px;
+}
+:host ::ng-deep .custom-mat-form-field.mat-form-field-should-float .mat-form-field-label {
+  transform: translateY(-1.1em) scale(0.75);
+  color: #aeaeae;
+  padding-left: 0;
+}
+
+/* Placeholder */
+:host ::ng-deep .custom-mat-form-field input::placeholder {
+  color: #aeaeae;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Style au focus */
+:host ::ng-deep .custom-mat-form-field.mat-focused .mat-form-field-flex {
+  box-shadow: 0 0 0 2px rgba(106, 90, 205, 0.2);
+}
+:host ::ng-deep .custom-mat-form-field.mat-focused .mat-form-field-label {
+  color: #6a5acd;
+}
+
+/* Styles pour la section options */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 3px;
+  padding-bottom: 32px;
+}
+
+/* Style pour le label de la checkbox Material */
+:host ::ng-deep .remember-me .mat-checkbox-layout .mat-checkbox-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.4;
+  padding-left: 5px;
+}
+/* Couleur de la coche */
+:host ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+:host ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+  background-color: #6a5acd;
+}
+
+/* Lien "Forgot Password" */
+.forgot-password.txt1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.forgot-password.txt1:hover {
+  text-decoration: underline;
+  color: #333333;
+}
+
+/* Conteneur du bouton Login */
+.container-login-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Styles pour le bouton Login */
+/* Styles pour le bouton Login */
+.login-btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: #8e82e6;
+    line-height: 1.2;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(to right, #8e82e6, #6a5acd); /* Gradient violet par défaut */
+    border-radius: 25px;
+    box-shadow: 0 10px 30px 0px rgba(117, 104, 232, 0.5); /* Ombre portée par défaut */
+    transition: background 0.4s, box-shadow 0.4s;
+    border: none;
+    cursor: pointer; /* Curseur pointeur par défaut */
+  }
+  
+  .login-btn:hover {
+    background: linear-gradient(to left, #8e82e6, #6a5acd);
+    box-shadow: 0 10px 30px 0px rgba(117, 104, 232, 0.8);
+  }
+  
+  /* Style du bouton lorsque le formulaire est invalide (champs non remplis) */
+  .login-btn[disabled] {
+    background: #8e82e6; /* Couleur grise si désactivé */
+    box-shadow: none;
+    cursor: not-allowed;
+    color: black;
+  }
+/* Section "or sign up using" */
+.signup-section {
+  width: 100%;
+  text-align: center;
+  padding-top: 46px;
+  padding-bottom: 20px;
+}
+
+.signup-section .txt2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #666666;
+}
+
+.social-icons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.social-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 0 5px;
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  transition: all 0.4s;
+}
+.social-icon:hover {
+  opacity: 0.8;
+}
+
+/* Couleurs de fond pour les icônes sociales */
+.bg-facebook {
+  background-color: #3b5998;
+}
+.bg-twitter {
+  background-color: #1da1f2;
+}

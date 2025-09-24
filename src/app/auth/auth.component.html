@@ -1,0 +1,58 @@
+<div class="login-page-container">
+  <div class="login-image-section">
+    </div>
+
+  <div class="login-form-section">
+    <div class="login-container">
+
+      <form class="login-form" (ngSubmit)="sub()" #loginNgForm="ngForm">
+         <h2 class="login-form-title">Login to continue</h2>
+
+        <mat-form-field appearance="fill" class="form-field-full-width custom-mat-form-field">
+          <mat-label>Email</mat-label>
+          <input matInput
+                 placeholder="Ex: john.doe@mail.com" [(ngModel)]="email"
+                 name="email"
+                 type="email"
+                 required
+                 email #emailInput="ngModel">
+          <mat-error *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)">
+            Valid email is required: ex@abc.xyz
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="form-field-full-width custom-mat-form-field">
+          <mat-label>Password</mat-label>
+          <input matInput
+                 placeholder="Enter your password"
+                 [(ngModel)]="password"
+                 name="password"
+                 type="password"
+                 required #passwordInput="ngModel">
+           <mat-error *ngIf="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched)">
+             Password is required.
+           </mat-error>
+        </mat-form-field>
+
+        <div class="options">
+        
+   
+        </div>
+
+        <div class="container-login-btn"> <button type="submit"
+                    mat-raised-button
+                    class="login-btn"
+                    [disabled]="loginNgForm.invalid">
+              LOGIN
+            </button>
+        </div>
+
+      </form> <div class="signup-section">
+        <div class="social-icons-container">
+          <a routerLink="/register"class="forgot-password txt1">Cliquez ici pour vous inscrire</a>
+        </div>
+         
+       
+      </div>
+
+    </div> </div> </div>

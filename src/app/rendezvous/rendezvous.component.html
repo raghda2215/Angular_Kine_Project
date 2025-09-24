@@ -1,0 +1,335 @@
+          
+          
+          
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>KinéVital</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="/assets/lib/animate/animate.min.css" rel="stylesheet">
+        <link href="/assets/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="/assets/css/style.css" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- Topbar Start -->
+        <div class="container-fluid bg-dark px-5 d-none d-lg-block">
+          <div class="row gx-0 align-items-center" style="height: 45px;">
+              <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                  <div class="d-flex flex-wrap">
+                      <a href="#" class="text-light me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Avenue Habib Bourguiba, Sfax 3000</a>
+                      <a href="#" class="text-light me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+216 74 123 456</a>
+                      <a href="#" class="text-light me-0"><i class="fas fa-envelope text-primary me-2"></i>contact@kinevital.tn</a>
+                  </div>
+              </div>
+         
+          </div>
+      </div>
+      <!-- Topbar End -->
+
+
+      <!-- Navbar & Hero Start -->
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid position-relative p-0">
+          <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+              <a href="index.html" class="navbar-brand p-0">
+                  <h1 class="text-primary m-0"><i class="fas fa-star-of-life me-3"></i>KinéVital</h1>
+                  <!-- <img src="img/logo.png" alt="Logo"> -->
+              </a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                  <span class="fa fa-bars"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarCollapse">
+                  <div class="navbar-nav ms-auto py-0">
+                      <a href="/" class="nav-item nav-link">Accueil</a>
+                     
+                      <a href="service" class="nav-item nav-link ">Services</a>
+                      <div class="nav-item dropdown">
+                          <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
+                          <div class="dropdown-menu m-0">
+                              <a href="rendezvous" class="dropdown-item">Rendez-vous</a>
+                              <a href="review" class="dropdown-item">Avis</a>
+                              <a href="feature" class="dropdown-item">Caractéristiques</a>
+                              <a href="team" class="dropdown-item">Notre Equipe</a>
+                              <a href="ajouter_avis" class="dropdown-item">Ajouter Avis</a>
+                            </div>
+                          </div>
+                   
+                      </div>
+                
+                <div class="user-welcome d-flex align-items-center">
+                  <div class="nav-item dropdown">
+                    <a href="#" class="dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+                      <img [src]="userPhotoURL || 'assets/img/default-avatar.jpg'" class="rounded-circle me-2" alt="Profile" style="width: 40px; height: 40px; object-fit: cover;">
+                      <p class="text-end mb-0">{{ userName || 'Utilisateur' }}</p>
+                    </a>
+                    <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                      <a class="dropdown-item" href="profil_utilisateur">
+                        <i class="fas fa-user-circle me-2 text-success"></i> Profil
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item" href="javascript:void(0)" (click)="logout()">
+                        <i class="fas fa-sign-out-alt me-2 text-primary"></i> Déconnexion
+                      </a>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </nav>
+        </div>
+        <!-- Navbar End -->
+         
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+      <div class="container text-center py-5" style="max-width: 900px;">
+          <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Team</h3>
+          <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+              <li class="breadcrumb-item"><a href="">Accueil</a></li>
+              <li class="breadcrumb-item"><a href="">Pages</a></li>
+              <li class="breadcrumb-item active text-primary">Equipe</li>
+          </ol>    
+      </div>
+  </div>
+  <!-- Header End -->
+
+<!-- Prise de Rendez-vous Début -->
+
+<div class="container-fluid appointment py-5">
+  <div class="container py-5">
+    <div class="row g-5 align-items-center">
+
+      <!-- Texte et vidéo -->
+      <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2">
+        <div class="section-title text-start">
+
+          <h4 class="sub-title pe-3 mb-0">Des solutions à vos douleurs</h4>
+          <h1 class="display-4 mb-4">Des soins de qualité avec un minimum d’inconfort</h1>
+          <p class="mb-4">
+            Notre cabinet de kinésithérapie propose des traitements personnalisés visant à soulager vos douleurs, améliorer votre mobilité et restaurer votre bien-être. Chaque séance est adaptée à vos besoins spécifiques pour garantir des résultats efficaces et durables.
+          </p>
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <div class="d-flex flex-column h-100">
+                <div class="mb-4">
+                  <h5 class="mb-3">
+                    <i class="fa fa-check text-primary me-2"></i> Relaxation corporelle
+                  </h5>
+                  <p class="mb-0">
+                    Grâce à des techniques de massage ciblées et à des exercices d’étirement, nous favorisons la détente musculaire et le relâchement du corps pour accompagner la récupération physique et mentale.
+                  </p>
+                </div>
+                <div class="mb-4">
+                  <h5 class="mb-3">
+                    <i class="fa fa-check text-primary me-2"></i> Soulagement de la douleur
+                  </h5>
+                  <p class="mb-0">
+                    Que vous souffriez de douleurs chroniques, de blessures ou que vous soyez en période de rééducation, nous mettons en œuvre des méthodes douces et non invasives pour réduire vos douleurs et améliorer votre qualité de vie.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="video position-relative h-100">
+                <img src="assets/img/hero_bg_1.jpg" class="img-fluid rounded w-100 h-100" style="object-fit: cover;" alt="">
+                <button type="button"
+                        class="btn btn-play position-absolute top-50 start-50 translate-middle"
+                        data-bs-toggle="modal"
+                        data-bs-target="#videoModal"
+                        (click)="openVideo('https://www.youtube.com/embed/To9VzfdWYlc')">
+                  <span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Formulaire Angular -->
+      <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.4s">
+        <div class="appointment-form rounded p-5">
+          <p class="fs-4 text-uppercase text-primary">Get In Touch</p>
+          <h1 class="display-5 mb-4">Get Appointment</h1>
+          <form (ngSubmit)="onSubmit()" #form="ngForm">
+            <div class="row gy-3 gx-4">
+              <div class="col-xl-6">
+                <input type="text" class="form-control py-3 border-primary bg-transparent text-black"
+                       placeholder="First Name" [(ngModel)]="rendezvous.firstName" name="firstName" 
+                       [value]="userName" readonly required>
+              </div>
+              <div class="col-xl-6">
+                <input type="email" 
+                       class="form-control py-3 border-primary bg-transparent text-black"
+                       placeholder="Email" 
+                       [(ngModel)]="rendezvous.email" 
+                       name="email" 
+                       readonly
+                       required>
+              </div>
+              <div class="col-xl-6">
+                <input type="text" class="form-control py-3 border-primary bg-transparent"
+                       placeholder="Phone" [(ngModel)]="rendezvous.phone" name="phone" required>
+              </div>
+              <div class="col-xl-6">
+                <select class="form-select py-3 border-primary bg-transparent"
+                        [(ngModel)]="rendezvous.gender" name="gender" required>
+                  <option value="" disabled selected>Your Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="col-xl-6">
+                <input type="date" class="form-control py-3 border-primary bg-transparent"
+                       [(ngModel)]="rendezvous.date" name="date" required>
+              </div>
+              <div class="col-xl-6">
+                <select class="form-select py-3 border-primary bg-transparent"
+                        [(ngModel)]="rendezvous.department" name="department" required>
+                  <option value="" disabled selected>Department</option>
+                  <option value="Physiotherapy">Physiotherapy</option>
+                  <option value="Physical Health">Physical Health</option>
+                  <option value="Treatments">Treatments</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <textarea class="form-control border-primary bg-transparent text-black" name="comments"
+                          [(ngModel)]="rendezvous.comments" cols="30" rows="5" placeholder="Write Comments"></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary text-white w-100 py-3 px-5">SUBMIT NOW</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Book Appointment End -->
+
+<!-- Modal Video -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-0">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Vidéo d'information</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                (click)="videoUrl = ''"></button>
+      </div>
+      <div class="modal-body">
+        <div class="ratio ratio-16x9">
+          <iframe class="embed-responsive-item"
+                  [src]="videoUrl"
+                  allowfullscreen
+                  allowscriptaccess="always"
+                  allow="autoplay"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Video End -->
+
+<!-- Modal de confirmation de rendez-vous -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0">
+      <div class="modal-header bg-primary text-white border-0">
+        <h5 class="modal-title" id="successModalLabel">
+          <i class="fas fa-check-circle me-2"></i>Rendez-vous confirmé
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <div class="success-icon mb-4">
+          <i class="fas fa-calendar-check text-primary" style="font-size: 5rem;"></i>
+        </div>
+        <h4 class="mb-3">Félicitations, {{ userName }}!</h4>
+        <p class="mb-1">Votre rendez-vous a été enregistré avec succès.</p>
+        <p class="mb-3">Nous vous attendons le <strong>{{ rendezvous.date | date:'dd/MM/yyyy' }}</strong> au département de <strong>{{ rendezvous.department }}</strong>.</p>
+        <div class="alert alert-info mt-3">
+          <i class="fas fa-info-circle me-2"></i>
+          Un email de confirmation a été envoyé à <strong>{{ rendezvous.email }}</strong>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-primary px-4 py-2 rounded-pill" (click)="returnToHome()">
+          <i class="fas fa-home me-2"></i>Retour à l'accueil
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal de confirmation de rendez-vous End -->
+       
+        <!-- Footer Start -->
+        <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+          <div class="container py-5">
+              <div class="row g-5">
+                  <div class="col-md-6 col-lg-6 col-xl-3">
+                      <div class="footer-item d-flex flex-column">
+                          <h4 class="text-white mb-4"><i class="fas fa-star-of-life me-3"></i>KinéVital</h4>
+                          <p>Bienvenue au Centre KinéVital, votre référence en kinésithérapie et rééducation fonctionnelle à Sfax. Nous mettons à votre disposition une équipe de professionnels qualifiés, des équipements modernes et un accompagnement personnalisé pour traiter efficacement vos douleurs, blessures ou troubles moteurs. </p>
+                      </div>
+                      </div>
+                         
+                   <div class="col-md-6 col-lg-6 col-xl-3">
+                      <div class="footer-item d-flex flex-column">
+                          <h4 class="mb-4 text-white">Contact Info</h4>
+                       <i class="fa fa-map-marker-alt me-2"></i> Avenue Habib Bourguiba, Immeuble El Amen, 3ème étage, Sfax 3000, Tunisie
+                        <i class="fas fa-envelope me-2"></i> contact@kinevital.tn
+                     
+                         <i class="fas fa-phone me-2"></i>  +216 20 123 456
+                          <i class="fas fa-print me-2"></i> +216 74 123 456
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <!-- Footer End -->
+
+
+       <!-- JavaScript Libraries -->
+       <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+       <script src="/assets/lib/wow/wow.min.js"></script>
+       <script src="/assets/lib/easing/easing.min.js"></script>
+       <script src="/assets/lib/waypoints/waypoints.min.js"></script>
+       <script src="/assets/lib/owlcarousel/owl.carousel.min.js"></script>
+       
+
+       <!-- Template Javascript -->
+       <script src="assets/js/main.js"></script>
+     
+      
+  </body>
+
+
+
+
+
+
+
+

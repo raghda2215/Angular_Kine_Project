@@ -1,0 +1,83 @@
+
+  
+
+  <div class="login-page-container">
+    <div class="login-image-section"></div>
+
+    <div class="login-form-section">
+      <div class="login-container">
+        <form class="login-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          <h2 class="login-form-title">Register to continue</h2>
+
+          <!-- Nom complet -->
+          <mat-form-field appearance="fill" class="form-field-full-width custom-mat-form-field">
+            <mat-label>Nom complet</mat-label>
+            <input matInput
+                   placeholder="Ex: John Doe"
+                   formControlName="nomComplet"
+                   type="text"
+                   required>
+            <mat-error *ngIf="registerForm.get('nomComplet')?.invalid && registerForm.get('nomComplet')?.touched">
+              Le nom complet est requis
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Email -->
+          <mat-form-field appearance="fill" class="form-field-full-width custom-mat-form-field">
+            <mat-label>Email</mat-label>
+            <input matInput
+                   placeholder="Ex: john.doe@mail.com"
+                   formControlName="email"
+                   type="email"
+                   required>
+            <mat-error *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              Email invalide
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Mot de passe -->
+          <mat-form-field appearance="fill" class="form-field-full-width custom-mat-form-field">
+            <mat-label>Mot de passe</mat-label>
+            <input matInput
+                   placeholder="Entrez votre mot de passe"
+                   formControlName="password"
+                   type="password"
+                   required>
+            <mat-error *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              Le mot de passe est requis
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Photo URL -->
+          <mat-form-field appearance="fill" class="form-field-full-width custom-mat-form-field">
+            <mat-label>Photo URL</mat-label>
+            <input matInput
+                   placeholder="Lien de votre photo de profil"
+                   formControlName="photoURL"
+                   type="text">
+          </mat-form-field>
+
+          <!-- Bouton Register -->
+          <div class="container-login-btn">
+            <button type="submit"
+                    class="login-btn"
+                    [disabled]="registerForm.invalid">
+              REGISTER
+            </button>
+          </div>
+
+          <!-- Section Sign Up -->
+          <div class="signup-section">
+            <span class="txt2">Already have an account?</span>
+            <div class="social-icons-container">
+              <a routerLink="/login" class="forgot-password txt1">
+                Login here
+              </a>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+

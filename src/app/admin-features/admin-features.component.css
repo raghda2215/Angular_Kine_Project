@@ -1,0 +1,118 @@
+/* Styles pour les modales */
+.modal-content {    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);    border: none;
+}
+.modal-header {    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;    padding: 15px 20px;
+}
+.modal-header.bg-danger {    background-color: #f56a7d !important;
+}
+.modal-title {    color: #333;
+    font-weight: 600;}
+.modal-header.bg-danger .modal-title {
+    color: white;}
+.modal-body {
+    padding: 20px;}
+.modal-footer {
+    border-top: 1px solid #e9ecef;    padding: 15px 20px;
+    border-bottom-left-radius: 8px;    border-bottom-right-radius: 8px;
+}
+/* Styles pour les boutons d'action */.btn-outline-primary {
+    color: #9461e2;    border-color: #9461e2;
+}
+.btn-outline-primary:hover {    background-color: #9461e2;
+    color: white;}
+.btn-outline-danger {
+    color: #f56a7d;    border-color: #f56a7d;
+}
+.btn-outline-danger:hover {    background-color: #f56a7d;
+    color: white;}
+.btn-success {
+    background-color: #9461e2;    border-color: #9461e2;
+}
+.btn-danger {    background-color: #f56a7d;
+    border-color: #f56a7d;}
+/* Style pour le formulaire dans la modale */
+.edit-feature-form label {    font-weight: 500;
+    color: #495057;    margin-bottom: 5px;
+}
+.edit-feature-form .form-control {    border-radius: 6px;
+    border: 1px solid #ced4da;    padding: 10px 12px;
+    margin-bottom: 15px;
+}
+
+/* Style pour le bouton d'ajout */
+.btn-primary {
+    background-color: #9461e2;
+    border-color: #9461e2;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #7d4fd0;
+    border-color: #7d4fd0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Style pour le formulaire dans la modale d'ajout */
+.add-feature-form label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.add-feature-form .form-control {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+}
+
+.add-feature-form small.form-text {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

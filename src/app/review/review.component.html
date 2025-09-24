@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>KinéVital</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="/assets/lib/animate/animate.min.css" rel="stylesheet">
+        <link href="/assets/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="/assets/css/style.css" rel="stylesheet">
+    </head>
+    <body>
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid bg-dark px-5 d-none d-lg-block">
+            <div class="row gx-0 align-items-center" style="height: 45px;">
+                <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                    <div class="d-flex flex-wrap">
+                        <a href="#" class="text-light me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Avenue Habib Bourguiba, Sfax 3000</a>
+                        <a href="#" class="text-light me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+216 74 123 456</a>
+                        <a href="#" class="text-light me-0"><i class="fas fa-envelope text-primary me-2"></i>contact@kinevital.tn</a>
+                    </div>
+                </div>
+           
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+          <!-- Navbar & Hero Start -->
+          <div class="container-fluid position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+                <a href="index.html" class="navbar-brand p-0">
+                    <h1 class="text-primary m-0"><i class="fas fa-star-of-life me-3"></i>KinéVital</h1>
+                    <!-- <img src="img/logo.png" alt="Logo"> -->
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="/" class="nav-item nav-link">Accueil</a>
+                       
+                        <a href="service" class="nav-item nav-link ">Services</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="rendezvous" class="dropdown-item">Rendez-vous</a>
+                                <a href="review" class="dropdown-item">Avis</a>
+                                <a href="feature" class="dropdown-item">Caractéristiques</a>
+                                <a href="team" class="dropdown-item">Notre Equipe</a>
+                                <a href="ajouter_avis" class="dropdown-item">Ajouter Avis</a>
+                            </div>
+                        </div>
+                 
+                    </div>
+              
+                    <a href="rendezvous" class="btn btn-primary rounded-pill text-white py-2 px-4 flex-wrap flex-sm-shrink-0">Prendre Rendez-vous</a>
+                </div>
+            </nav>
+        </div>
+        <!-- Navbar End -->
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+      <div class="container text-center py-5" style="max-width: 900px;">
+          <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Team</h3>
+          <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+              <li class="breadcrumb-item"><a href="">Accueil</a></li>
+              <li class="breadcrumb-item"><a href="">Pages</a></li>
+              <li class="breadcrumb-item active text-primary">Avis</li>
+          </ol>    
+      </div>
+  </div>
+  <!-- Header End -->
+
+<!-- Début des Témoignages -->
+<div class="testimonial container-fluid py-5 wow zoomInDown" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title mb-5 text-center">
+            <div class="sub-style mb-3">
+                <h4 class="sub-title px-3 mb-0">TÉMOIGNAGES</h4>
+            </div>
+            <h1 class="display-4 mb-4">Ce que disent nos clients</h1>
+        </div>
+
+        <div *ngIf="reviews && reviews.length > 0; else noReviews" class="testimonial-carousel owl-carousel">
+            <div *ngFor="let review of reviews" class="testimonial-item">
+                <div class="testimonial-inner mx-auto">
+                    <div class="testimonial-image-container mb-4">
+                        <img [src]="review.photo || 'assets/img/default-avatar.png'" class="testimonial-img" alt="Image Client">
+                    </div>
+
+                    <p class="testimonial-text mb-4">{{ review.description }}</p>
+
+                    <div class="testimonial-author-info">
+                        <h5 class="author-name mb-1">{{ review.nom }}</h5>
+                        <p class="author-location mb-2">{{ review.ville }}</p>
+                        <div class="testimonial-rating d-flex justify-content-center">
+                            <ng-container *ngFor="let star of [].constructor(5); let i = index">
+                                <i class="fas fa-star" [class.active]="i < review.note"></i>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #noReviews>
+            <p class="text-center text-white">Aucun témoignage disponible pour le moment.</p>
+        </ng-template>
+    </div>
+</div>
+<!-- Fin des Témoignages -->
+
+
+    
+        
+
+        
+       
+          
+        <!-- Footer Start -->
+        <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="footer-item d-flex flex-column">
+                            <h4 class="text-white mb-4"><i class="fas fa-star-of-life me-3"></i>KinéVital</h4>
+                            <p>Bienvenue au Centre KinéVital, votre référence en kinésithérapie et rééducation fonctionnelle à Sfax. Nous mettons à votre disposition une équipe de professionnels qualifiés, des équipements modernes et un accompagnement personnalisé pour traiter efficacement vos douleurs, blessures ou troubles moteurs. </p>
+                        </div>
+                        </div>
+                           
+                     <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="footer-item d-flex flex-column">
+                            <h4 class="mb-4 text-white">Contact Info</h4>
+                         <i class="fa fa-map-marker-alt me-2"></i> Avenue Habib Bourguiba, Immeuble El Amen, 3ème étage, Sfax 3000, Tunisie
+                          <i class="fas fa-envelope me-2"></i> contact@kinevital.tn
+                       
+                           <i class="fas fa-phone me-2"></i>  +216 20 123 456
+                            <i class="fas fa-print me-2"></i> +216 74 123 456
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+        
+        
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+         <!-- JavaScript Libraries -->
+         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+         <script src="/assets/lib/wow/wow.min.js"></script>
+         <script src="/assets/lib/easing/easing.min.js"></script>
+         <script src="/assets/lib/waypoints/waypoints.min.js"></script>
+         <script src="/assets/lib/owlcarousel/owl.carousel.min.js"></script>
+         
+ 
+         <!-- Template Javascript -->
+         <script src="assets/js/main.js"></script>
+       
+        
+    </body>
+
+
